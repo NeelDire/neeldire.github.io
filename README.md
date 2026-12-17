@@ -24,6 +24,14 @@ The redirect-check terminal shows example commands, not a saved scan.
 
 This site’s address is <https://neeldire.github.io>. Do not add a `CNAME` file. <https://neeldire.com> is Neel’s personal website and is only a link on the page. It is not the address of this GitHub Pages site.
 
+## Page not found
+
+`404.html` is the page GitHub Pages serves when an address does not exist. It uses the same stylesheet, fonts, and header as the home page. Asset links are absolute (`/styles.css`, `/favicon.svg`, and so on) so the page still renders when the missing address is nested. It asks crawlers not to index it, and it is not listed in `sitemap.xml`.
+
+## Checks
+
+`.github/workflows/check.yml` runs on pushes and pull requests to `main`. It validates `index.html` and `404.html` with html-validate, and checks that every local `href` and `src` in the HTML points at a file in this repository, including files the stylesheets and the web manifest refer to. `.htmlvalidate.json` uses the recommended rules and allows `aria-label` on a `ul`, which is how the file list on the home page is named. External links are checked with retries. A timeout or a block from the other site does not fail the run. A confirmed 404 does.
+
 ## Fonts
 
 Instrument Serif and Outfit are included under the SIL Open Font License. See `fonts/OFL.txt`.

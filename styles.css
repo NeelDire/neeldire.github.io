@@ -259,6 +259,16 @@ a {
   padding-right: 0.08em;
 }
 
+.hero h1.missing-title {
+  font-size: clamp(2.35rem, calc((100vw - 3rem) / 7.6), 7.5rem);
+}
+
+.hero.hero-solo {
+  min-height: calc(100svh - var(--header));
+  display: flex;
+  align-items: center;
+}
+
 .rule {
   display: block;
   width: 4.5rem;
